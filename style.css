@@ -1,0 +1,333 @@
+@font-face {
+    font-family: "Main";
+    src: url("./fonts/ModamVF.ttf");
+}
+:root {
+  --bg: #050509;
+  --panel: rgba(255, 255, 255, 0.025);
+  --panel-border: rgba(255, 255, 255, 0.09);
+  --text: #f3f3f6;
+  --text-dim: #8a8a97;
+  --text-faint: #55555f;
+
+  --cyan: #33e0ff;
+  --cyan-soft: rgba(51, 224, 255, 0.55);
+  --purple: #b06bff;
+  --purple-soft: rgba(176, 107, 255, 0.55);
+  --pink: #ff5fb0;
+  --pink-soft: rgba(255, 95, 176, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Main";
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+}
+
+body {
+  font-family: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 32px 12px;
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse 700px 380px at 50% 0%,
+      rgba(120, 70, 220, 0.16),
+      transparent 65%
+    ),
+    var(--bg);
+}
+
+.phone {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg);
+  border-radius: 34px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 40px 90px rgba(0, 0, 0, 0.6);
+}
+
+.status-bar {
+  direction: ltr;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px 6px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.status-icons svg {
+  display: block;
+}
+
+.app {
+  padding: 18px 22px 26px;
+}
+
+.title {
+  text-align: center;
+  font-size: 34px;
+  font-weight: 800;
+  margin: 6px 0 20px;
+  color: #fdfdff;
+  text-shadow:
+    0 0 18px rgba(255, 255, 255, 0.28),
+    0 0 46px rgba(150, 110, 255, 0.25);
+}
+
+.badges {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.badge {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 14.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.badge.cyan {
+  color: #cdf6ff;
+  border: 1.5px solid var(--cyan-soft);
+  box-shadow:
+    0 0 16px rgba(51, 224, 255, 0.18),
+    inset 0 0 14px rgba(51, 224, 255, 0.06);
+}
+.badge.purple {
+  color: #ecdcff;
+  border: 1.5px solid var(--purple-soft);
+  box-shadow:
+    0 0 16px rgba(176, 107, 255, 0.22),
+    inset 0 0 14px rgba(176, 107, 255, 0.08);
+}
+.badge svg {
+  flex-shrink: 0;
+}
+
+.input-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.todo-form{
+    width: 100%;
+    display: inline-flex;
+    gap: 12px;
+}
+.task-input {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 0 18px;
+  height: 56px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+.task-input::placeholder {
+  color: #6c6c78;
+}
+.task-input:focus {
+  border-color: var(--purple-soft);
+  box-shadow: 0 0 0 3px rgba(176, 107, 255, 0.12);
+}
+
+.add-btn {
+  padding: 0 20px;
+  background: var(--purple);
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 0 18px rgba(176, 107, 255, 0.35),
+    inset 0 0 12px rgba(176, 107, 255, 0.12);
+  transition: filter 0.15s ease;
+}
+.add-btn:hover {
+  filter: brightness(1.15);
+}
+
+.task-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1.5px solid var(--panel-border);
+  border-radius: 18px;
+}
+
+/* checkbox */
+.checkbox {
+  position: relative;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: block;
+  cursor: pointer;
+}
+.checkbox input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.checkbox .box {
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  border: 2px solid var(--cyan);
+  box-shadow: 0 0 10px rgba(51, 224, 255, 0.35);
+  background: transparent;
+  transition: background 0.15s ease;
+}
+.checkbox .box::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 11px;
+  border-right: 2.5px solid #04141a;
+  border-bottom: 2.5px solid #04141a;
+  transform: rotate(40deg);
+  opacity: 0;
+}
+.checkbox input:checked + .box {
+  background: var(--cyan);
+  box-shadow: 0 0 14px rgba(51, 224, 255, 0.7);
+}
+.checkbox input:checked + .box::after {
+  opacity: 1;
+}
+
+.task-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.5;
+  padding: 4px;
+  border-radius: 6px;
+  outline: none;
+}
+.task-text[contenteditable="true"] {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--purple-soft);
+}
+.task-text.done {
+  color: var(--text-faint);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-faint);
+}
+
+.edit-btn, .delete-btn {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: filter 0.15s ease;
+}
+.edit-btn {
+  background: rgba(51, 224, 255, 0.1);
+  color: var(--cyan);
+}
+.delete-btn {
+  background: rgba(255, 95, 176, 0.1);
+  color: var(--pink);
+}
+.edit-btn:hover, .delete-btn:hover {
+  filter: brightness(1.2);
+}
+
+.footer-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  background: var(--panel);
+  border: 1.5px solid var(--panel-border);
+  border-radius: 18px;
+  margin-bottom: 16px;
+}
+.footer-stats span {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.list-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--cyan-soft);
+  box-shadow: 0 0 12px rgba(51, 224, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.empty-state {
+  padding: 34px 24px 30px;
+  background: var(--panel);
+  border: 1.5px solid var(--panel-border);
+  border-radius: 20px;
+  text-align: center;
+}
+.empty-state svg {
+  margin-bottom: 18px;
+}
+.empty-state h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fdfdff;
+}
+.empty-state p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
