@@ -331,3 +331,10 @@ body {
   color: var(--text-dim);
   line-height: 1.7;
 }
+
+
+
+/* add mojtaba */
+box{
+  display: flex;
+}
