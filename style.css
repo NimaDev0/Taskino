@@ -331,3 +331,11 @@ body {
   color: var(--text-dim);
   line-height: 1.7;
 }
+   
+
+
+/* dorsa */
+.box{
+  width: 100%;
+  display: flex;
+}
